@@ -74,7 +74,13 @@ export function createQuiz(cards, rng, saved = {}) {
     draw() {
       if (pending) return pending.view;
       const card = nextCard();
-      if (!card) return null;
+      // A quiz with nothing due still uses up a turn. Box 2 and box 3 wait on
+      // that count. If an empty quiz left the count alone, a card that was
+      // answered correctly would never become due once nothing else was left.
+      if (!card) {
+        turn += 1;
+        return null;
+      }
       const order = rng.shuffle([0, 1, 2]);
       const view = {
         id: card.id,

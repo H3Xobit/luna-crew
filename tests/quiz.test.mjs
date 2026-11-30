@@ -60,6 +60,19 @@ test("missed cards return later; correct answers advance", () => {
   assert.equal(quiz.boxOf(good.id), 2);
 });
 
+test("a correct card comes back on the quiz after an empty one", () => {
+  const quiz = createQuiz([good], createRng(7));
+  const first = quiz.draw();
+  const right = first.options.findIndex((option) => option === good.options[good.answer]);
+  const hit = quiz.answer(right);
+  assert.equal(hit.correct, true);
+  assert.equal(quiz.boxOf(good.id), 2);
+  assert.equal(quiz.draw(), null);
+  const later = quiz.draw();
+  assert.equal(later.id, good.id);
+  assert.equal(later.repeat, true);
+});
+
 test("content cards file only exposes verified cards to the deck", async () => {
   const file = JSON.parse(await readFile(new URL("data/content/cards.json", root), "utf8"));
   const usable = usableCards(file.cards);
