@@ -40,7 +40,10 @@ const WHY_FACT = {
 export function hintText(i18n, job, state, config) {
   const weights = jobWeights(state, config);
   if (job === "power") {
-    const text = i18n.t(state.isNight ? "job.power.hintNight" : "job.power.hintDay", { n: weights.power.perPoint });
+    // Show the day or night rate itself. Broken panels halve the whole gain
+    // with floor(points * rate / 2). That is not points times floor(rate / 2),
+    // so the half sentence has to sit next to the full rate.
+    const text = i18n.t(state.isNight ? "job.power.hintNight" : "job.power.hintDay", { n: weights.power.base });
     return weights.power.damaged ? `${text} ${i18n.t("job.power.damaged")}` : text;
   }
   if (job === "life") return i18n.t("job.life.hint", { n: weights.life.perPoint, per: weights.life.powerCostPer });
@@ -206,7 +209,7 @@ export function createJobsPanel(root, { i18n, audio, config, facts, modals, onCh
     let changes = "";
     if (job === "power") {
       now = i18n.t("why.powerNow", {
-        n: weight.perPoint,
+        n: weight.base,
         when: i18n.t(weight.isNight ? "why.whenNight" : "why.whenDay")
       });
       if (weight.damaged) now += ` ${i18n.t("why.powerDamaged", { n: weight.perPoint })}`;

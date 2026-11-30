@@ -34,8 +34,17 @@ test("job hints match the engine weights", () => {
 
   assert.equal(hintText(i18n, "power", day, config), `+${dayWeights.power.perPoint} Power per point (day)`);
   assert.match(hintText(i18n, "power", night, config), new RegExp(`\\+${nightWeights.power.perPoint} Power per point \\(night\\)`));
-  assert.match(hintText(i18n, "power", damaged, config), /half/);
+  const damagedHint = hintText(i18n, "power", damaged, config);
+  assert.match(damagedHint, new RegExp(`\\+${config.jobs.power.day} Power per point \\(day\\)`));
+  assert.match(damagedHint, /half/);
   assert.equal(broken.power.perPoint, Math.floor(config.jobs.power.day / 2));
+  assert.equal(broken.power.gain(2), Math.floor((2 * config.jobs.power.day) / 2));
+  assert.notEqual(broken.power.gain(2), broken.power.perPoint * 2);
+  const nightBroken = { isNight: true, panelsDamaged: true, life: 70 };
+  assert.match(
+    hintText(i18n, "power", nightBroken, config),
+    new RegExp(`\\+${config.jobs.power.night} Power per point \\(night\\)`)
+  );
 
   const life = hintText(i18n, "life", day, config);
   assert.match(life, /every 2 points use 1 Power/);
