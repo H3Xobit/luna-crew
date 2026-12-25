@@ -3,11 +3,11 @@
   "endpoint": "https://ccmc.gsfc.nasa.gov/DONKI-API/get/",
   "mode": "latest",
   "status": "ok",
-  "fetchedAt": "2026-12-24T10:31:48.537Z",
+  "fetchedAt": "2026-12-25T10:41:47.286Z",
   "ranges": [
     {
-      "start": "2026-12-17",
-      "end": "2026-12-24"
+      "start": "2026-12-18",
+      "end": "2026-12-25"
     }
   ],
   "counts": {
