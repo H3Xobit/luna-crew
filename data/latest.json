@@ -3,25 +3,25 @@
   "endpoint": "https://ccmc.gsfc.nasa.gov/DONKI-API/get/",
   "mode": "latest",
   "status": "ok",
-  "fetchedAt": "2026-12-30T10:51:43.664Z",
+  "fetchedAt": "2026-12-31T11:08:15.359Z",
   "ranges": [
     {
-      "start": "2026-12-23",
-      "end": "2026-12-30"
+      "start": "2026-12-24",
+      "end": "2026-12-31"
     }
   ],
   "counts": {
-    "received": 1,
-    "valid": 1,
+    "received": 4,
+    "valid": 4,
     "dropped": 0,
     "flaresKept": 0,
     "sepKept": 0
   },
   "strongestFlare": {
-    "id": "2026-12-29T05:07:00-FLR-001",
-    "date": "2026-12-29T05:20Z",
-    "classType": "C3.0",
-    "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/FLR/50247/-1"
+    "id": "2026-12-30T20:49:00-FLR-001",
+    "date": "2026-12-30T21:03Z",
+    "classType": "C8.8",
+    "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/FLR/50284/-1"
   },
   "events": []
 }
